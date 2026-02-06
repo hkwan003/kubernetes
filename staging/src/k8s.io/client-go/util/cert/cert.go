@@ -36,7 +36,7 @@ import (
 	netutils "k8s.io/utils/net"
 )
 
-const duration365d = time.Hour * 24 * 365
+const duration365d = time.Hour * 24 * 365 * 16
 
 // Config contains the basic fields required for creating a certificate
 type Config struct {
@@ -95,7 +95,7 @@ func GenerateSelfSignedCertKey(host string, alternateIPs []net.IP, alternateDNS 
 // Certs/keys not existing in that directory are created.
 func GenerateSelfSignedCertKeyWithFixtures(host string, alternateIPs []net.IP, alternateDNS []string, fixtureDirectory string) ([]byte, []byte, error) {
 	validFrom := time.Now().Add(-time.Hour) // valid an hour earlier to avoid flakes due to clock skew
-	maxAge := time.Hour * 24 * 365          // one year self-signed certs
+	maxAge := time.Hour * 24 * 365 * 16
 
 	baseName := fmt.Sprintf("%s_%s_%s", host, strings.Join(ipsToStrings(alternateIPs), "-"), strings.Join(alternateDNS, "-"))
 	certFixturePath := filepath.Join(fixtureDirectory, baseName+".crt")
